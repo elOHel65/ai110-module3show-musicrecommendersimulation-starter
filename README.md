@@ -15,23 +15,59 @@ Replace this paragraph with your own summary of what your version does.
 
 ---
 
+
 ## How The System Works
 
-Explain your design in plain language.
+Real-world music streaming platforms like Spotify use collaborative filtering and content-based filtering to recommend music. Collaborative filtering uses the listening behavior of other users, while content-based filtering uses song characteristics to find similar music.
 
-Some prompts to answer:
+My music recommender will use content-based filtering to recommend songs based on a user's preferred genre, mood, energy, and tempo.
 
-- What features does each `Song` use in your system
-  - For example: genre, mood, energy, tempo
-- What information does your `UserProfile` store
-- How does your `Recommender` compute a score for each song
-- How do you choose which songs to recommend
+### Song Features
 
-You can include a simple diagram or bullet list if helpful.
+- ID
+- Title
+- Artist
+- Genre
+- Mood
+- Energy
+- Tempo (BPM)
+
+### UserProfile Features
+
+- Preferred genre
+- Preferred mood
+- Preferred energy
+- Preferred tempo
+
+### Scoring Rule (Algorithm Recipe)
+
+- Award 3 points if the song matches the user's preferred genre.
+- Award 3 points if the song matches the user's preferred mood.
+- Award up to 2 points based on energy similarity.
+- Award up to 2 points based on tempo similarity.
+
+Energy similarity is calculated as:
+
+`2 * max(0, 1 - abs(song_energy - target_energy))`
+
+Tempo similarity is calculated as:
+
+`2 * max(0, 1 - abs(song_tempo - target_tempo) / 100)`
+
+The maximum possible score is 10 points when all four preferences are provided. Songs that are closer to the user's preferences receive higher scores.
+
+The object-oriented recommender uses acoustic similarity instead of tempo to support the starter UserProfile class.
+
+
+
+The recommender will sort songs from highest to lowest score and return the songs that best match the user's preferences.
 
 ---
 
 ## Getting Started
+### Potential Biases
+
+My recommendation system may prioritize songs that match a user's preferred genre and mood while overlooking songs from other genres that have similar musical characteristics. The small dataset also limits the diversity of recommendations. Additionally, the system does not learn from listening history, likes, or skips, which means it cannot automatically adapt as a user's musical preferences change.
 
 ### Setup
 
@@ -68,18 +104,39 @@ You can add more tests in `tests/test_recommender.py`.
 
 ## Sample Recommendation Output
 
-Paste a sample of your recommender's output here as a text block so a reader can see what it produces:
+The recommender was tested with the following user preferences:
+
+- Genre: pop
+- Mood: happy
+- Energy: 0.8
+- Tempo: 120 BPM
+
+Terminal output:
 
 ```
-# e.g.:
-# User profile: genre=indie, mood=chill, energy=low
-# Recommendations:
-#   1. ...
-#   2. ...
-#   3. ...
+Loaded songs: 20
+
+Top recommendations:
+
+Sunrise City - Score: 9.92
+Because: Matches your preferred genre, Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+Rooftop Lights - Score: 6.84
+Because: Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+Gym Hero - Score: 6.50
+Because: Matches your preferred genre, Matches your preferred energy, Matches your preferred tempo
+
+Luna Bailando - Score: 3.74
+Because: Matches your preferred energy, Matches your preferred tempo
+
+Night Drive Loop - Score: 3.70
+Because: Matches your preferred energy, Matches your preferred tempo
 ```
 
-**Screenshot or video** *(optional)*: <!-- Insert a screenshot or demo video link here -->
+Sunrise City received the highest score because it closely matched
+all four user preferences. The results demonstrate that the system
+successfully scores, ranks, and explains its recommendations.
 
 ---
 
@@ -117,6 +174,7 @@ Write 1 to 2 paragraphs here about what you learned:
 
 - about how recommenders turn data into predictions
 - about where bias or unfairness could show up in systems like this
+
 
 
 
