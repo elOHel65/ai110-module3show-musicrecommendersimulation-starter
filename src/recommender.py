@@ -108,7 +108,7 @@ def score_song(user_prefs: Dict, song: Dict) -> Tuple[float, List[str]]:
     # Energy similarity
     if "energy" in user_prefs:
         difference = abs(song["energy"] - user_prefs["energy"])
-        score += 2 * max(0, 1 - difference)
+        score += 2* max(0, 1 - difference)
 
         if difference <= 0.2:
             reasons.append("Matches your preferred energy")

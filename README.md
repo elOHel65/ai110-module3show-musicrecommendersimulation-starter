@@ -142,13 +142,116 @@ successfully scores, ranks, and explains its recommendations.
 
 ## Experiments You Tried
 
-Use this section to document the experiments you ran. For example:
+Loaded songs: 20
 
-- What happened when you changed the weight on genre from 2.0 to 0.5
-- What happened when you added tempo or valence to the score
-- How did your system behave for different types of users
+============================================================
+User Profile: High-Energy Pop
+Preferences: {'genre': 'pop', 'mood': 'happy', 'energy': 0.8, 'tempo_bpm': 120}
+============================================================
 
----
+1. Sunrise City
+Score: 9.92/10
+Because: Matches your preferred genre, Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+2. Rooftop Lights
+Score: 6.84/10
+Because: Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+3. Gym Hero
+Score: 6.50/10
+Because: Matches your preferred genre, Matches your preferred energy, Matches your preferred tempo
+
+4. Luna Bailando
+Score: 3.74/10
+Because: Matches your preferred energy, Matches your preferred tempo
+
+5. Night Drive Loop
+Score: 3.70/10
+Because: Matches your preferred energy, Matches your preferred tempo
+
+============================================================
+User Profile: Chill Lofi
+Preferences: {'genre': 'lofi', 'mood': 'chill', 'energy': 0.4, 'tempo_bpm': 80}
+============================================================
+
+1. Midnight Coding
+Score: 9.92/10
+Because: Matches your preferred genre, Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+2. Library Rain
+Score: 9.74/10
+Because: Matches your preferred genre, Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+3. Focus Flow
+Score: 7.00/10
+Because: Matches your preferred genre, Matches your preferred energy, Matches your preferred tempo
+
+4. Spacewalk Thoughts
+Score: 6.36/10
+Because: Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+5. Coffee Shop Stories
+Score: 3.74/10
+Because: Matches your preferred energy, Matches your preferred tempo
+
+============================================================
+User Profile: Intense Rock
+Preferences: {'genre': 'rock', 'mood': 'intense', 'energy': 0.9, 'tempo_bpm': 150}
+============================================================
+
+1. Storm Runner
+Score: 9.94/10
+Because: Matches your preferred genre, Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+2. Underground Pulse
+Score: 6.78/10
+Because: Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+3. Gym Hero
+Score: 6.58/10
+Because: Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+4. Electric Horizon
+Score: 3.66/10
+Because: Matches your preferred energy, Matches your preferred tempo
+
+5. Luna Bailando
+Score: 3.46/10
+Because: Matches your preferred energy
+
+============================================================
+User Profile: Conflicting Preferences
+Preferences: {'genre': 'rnb', 'mood': 'sad', 'energy': 0.9, 'tempo_bpm': 140}
+============================================================
+
+1. Broken Promises
+Score: 7.36/10
+Because: Matches your preferred genre, Matches your preferred mood
+
+2. Golden Hour
+Score: 5.06/10
+Because: Matches your preferred genre
+
+3. Electric Horizon
+Score: 3.86/10
+Because: Matches your preferred energy, Matches your preferred tempo
+
+4. Gym Hero
+Score: 3.78/10
+Because: Matches your preferred energy, Matches your preferred tempo
+
+5. Underground Pulse
+Score: 3.78/10
+Because: Matches your preferred energy, Matches your preferred tempo
+
+### Experiment 2: Weight Shift
+
+For this experiment, I reduced the genre weight from 3.0 to 1.5 and increased the energy weight from 2.0 to 4.0. The mood and tempo weights remained unchanged. This increased the maximum possible score from 10.0 to 10.5.
+
+The experiment showed that changing feature weights can influence the ranking of songs. For the Chill Lofi profile, Spacewalk Thoughts moved from fourth to third place. For the conflicting preferences profile, Golden Hour dropped out of the top five, while Storm Runner entered the recommendations.
+
+Although the highest-ranked songs remained unchanged, increasing the energy weight allowed songs from different genres to become more competitive. The experimental results were different, but not necessarily more accurate, because musical preferences are subjective.
+
 
 ## Limitations and Risks
 

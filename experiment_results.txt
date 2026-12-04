@@ -1,0 +1,101 @@
+Loaded songs: 20
+
+============================================================
+User Profile: High-Energy Pop
+Preferences: {'genre': 'pop', 'mood': 'happy', 'energy': 0.8, 'tempo_bpm': 120}
+============================================================
+
+1. Sunrise City
+Score: 10.38/10.5
+Because: Matches your preferred genre, Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+2. Rooftop Lights
+Score: 8.76/10.5
+Because: Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+3. Gym Hero
+Score: 6.74/10.5
+Because: Matches your preferred genre, Matches your preferred energy, Matches your preferred tempo
+
+4. Night Drive Loop
+Score: 5.60/10.5
+Because: Matches your preferred energy, Matches your preferred tempo
+
+5. Luna Bailando
+Score: 5.58/10.5
+Because: Matches your preferred energy, Matches your preferred tempo
+
+============================================================
+User Profile: Chill Lofi
+Preferences: {'genre': 'lofi', 'mood': 'chill', 'energy': 0.4, 'tempo_bpm': 80}
+============================================================
+
+1. Midnight Coding
+Score: 10.38/10.5
+Because: Matches your preferred genre, Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+2. Library Rain
+Score: 10.14/10.5
+Because: Matches your preferred genre, Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+3. Spacewalk Thoughts
+Score: 8.12/10.5
+Because: Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+4. Focus Flow
+Score: 7.50/10.5
+Because: Matches your preferred genre, Matches your preferred energy, Matches your preferred tempo
+
+5. Coffee Shop Stories
+Score: 5.68/10.5
+Because: Matches your preferred energy, Matches your preferred tempo
+
+============================================================
+User Profile: Intense Rock
+Preferences: {'genre': 'rock', 'mood': 'intense', 'energy': 0.9, 'tempo_bpm': 150}
+============================================================
+
+1. Storm Runner
+Score: 10.42/10.5
+Because: Matches your preferred genre, Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+2. Underground Pulse
+Score: 8.66/10.5
+Because: Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+3. Gym Hero
+Score: 8.52/10.5
+Because: Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+4. Electric Horizon
+Score: 5.52/10.5
+Because: Matches your preferred energy, Matches your preferred tempo
+
+5. Luna Bailando
+Score: 5.42/10.5
+Because: Matches your preferred energy
+
+============================================================
+User Profile: Conflicting Preferences
+Preferences: {'genre': 'rnb', 'mood': 'sad', 'energy': 0.9, 'tempo_bpm': 140}
+============================================================
+
+1. Broken Promises
+Score: 6.66/10.5
+Because: Matches your preferred genre, Matches your preferred mood
+
+2. Electric Horizon
+Score: 5.72/10.5
+Because: Matches your preferred energy, Matches your preferred tempo
+
+3. Storm Runner
+Score: 5.72/10.5
+Because: Matches your preferred energy, Matches your preferred tempo
+
+4. Gym Hero
+Score: 5.72/10.5
+Because: Matches your preferred energy, Matches your preferred tempo
+
+5. Underground Pulse
+Score: 5.66/10.5
+Because: Matches your preferred energy, Matches your preferred tempo

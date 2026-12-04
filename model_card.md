@@ -1,111 +1,115 @@
 # 🎧 Model Card: Music Recommender Simulation
 
-## 1. Model Name  
+## 1. Model Name
 
-Give your model a short, descriptive name.  
-Example: **VibeFinder 1.0**  
-
----
-
-## 2. Intended Use  
-
-Describe what your recommender is designed to do and who it is for. 
-
-Prompts:  
-
-- What kind of recommendations does it generate  
-- What assumptions does it make about the user  
-- Is this for real users or classroom exploration  
+**VibeFinder 1.0**
 
 ---
 
-## 3. How the Model Works  
+## 2. Intended Use
 
-Explain your scoring approach in simple language.  
-
-Prompts:  
-
-- What features of each song are used (genre, energy, mood, etc.)  
-- What user preferences are considered  
-- How does the model turn those into a score  
-- What changes did you make from the starter logic  
-
-Avoid code here. Pretend you are explaining the idea to a friend who does not program.
+VibeFinder is a content-based music recommendation system designed to recommend songs based on a user's musical preferences. It considers the user's preferred genre, mood, energy, and tempo. This system is intended for classroom exploration and demonstrates how recommendation algorithms use data to make personalized suggestions.
 
 ---
 
-## 4. Data  
+## 3. How the Model Works
 
-Describe the dataset the model uses.  
+The system loads songs from a CSV file and compares each song against the user's preferences. Each song receives a weighted score based on the following rules:
 
-Prompts:  
+- Genre match: 3 points.
+- Mood match: 3 points.
+- Energy similarity: up to 2 points.
+- Tempo similarity: up to 2 points.
 
-- How many songs are in the catalog  
-- What genres or moods are represented  
-- Did you add or remove data  
-- Are there parts of musical taste missing in the dataset  
+The maximum possible score is 10 points for a complete command-line profile. Songs are ranked from highest to lowest score, and the five highest-scoring songs are recommended. Each recommendation includes an explanation of why the song was selected.
 
----
-
-## 5. Strengths  
-
-Where does your system seem to work well  
-
-Prompts:  
-
-- User types for which it gives reasonable results  
-- Any patterns you think your scoring captures correctly  
-- Cases where the recommendations matched your intuition  
+The object-oriented implementation also supports acoustic preferences instead of tempo.
 
 ---
 
-## 6. Limitations and Bias 
+## 4. Data
 
-Where the system struggles or behaves unfairly. 
+The original dataset contained 10 fictional songs. I expanded the dataset by adding 10 AI-generated fictional songs, bringing the total to 20.
 
-Prompts:  
+The dataset includes genres such as pop, lofi, rock, jazz, ambient, R&B, hip-hop, EDM, country, classical, reggae, techno, Latin, and folk.
 
-- Features it does not consider  
-- Genres or moods that are underrepresented  
-- Cases where the system overfits to one preference  
-- Ways the scoring might unintentionally favor some users  
+Each song contains information about its title, artist, genre, mood, energy, tempo, valence, danceability, and acousticness.
 
----
-
-## 7. Evaluation  
-
-How you checked whether the recommender behaved as expected. 
-
-Prompts:  
-
-- Which user profiles you tested  
-- What you looked for in the recommendations  
-- What surprised you  
-- Any simple tests or comparisons you ran  
-
-No need for numeric metrics unless you created some.
+Although the dataset represents several musical styles, it remains small and does not capture the full diversity of real-world music.
 
 ---
 
-## 8. Future Work  
+## 5. Strengths
 
-Ideas for how you would improve the model next.  
+The recommender performs well when users provide consistent musical preferences. For example, the Chill Lofi profile received relaxing songs with lower energy and slower tempos, while the Intense Rock profile received faster and more energetic songs.
 
-Prompts:  
+The system also provides explanations for its recommendations, making it easier for users to understand why certain songs ranked higher than others.
 
-- Additional features or preferences  
-- Better ways to explain recommendations  
-- Improving diversity among the top results  
-- Handling more complex user tastes  
+Another strength is that the system can recommend songs from different genres when their other musical characteristics match the user's preferences.
 
 ---
 
-## 9. Personal Reflection  
+## 6. Limitations and Bias
 
-A few sentences about your experience.  
+The system may over-prioritize genre and mood because together they account for 60% of the original scoring algorithm. During the conflicting preferences test, Broken Promises ranked first despite having much lower energy and a slower tempo than the user's preferences. This demonstrates that categorical matches can outweigh significant numerical differences. The small dataset and preference-based scoring may also create filter bubbles by repeatedly recommending similar music. Additionally, the system does not learn from listening history, likes, or skips.
 
-Prompts:  
+---
 
-- What you learned about recommender systems  
-- Something unexpected or interesting you discovered  
-- How this changed the way you think about music recommendation apps  
+## 7. Evaluation
+
+I evaluated the recommender using four different user profiles:
+
+| Profile | Genre | Mood | Energy | Tempo | Top Recommendation | Score |
+|---|---|---|---|---|---|---|
+| High-Energy Pop | Pop | Happy | 0.8 | 120 | Sunrise City | 9.92 |
+| Chill Lofi | Lofi | Chill | 0.4 | 80 | Midnight Coding | 9.92 |
+| Intense Rock | Rock | Intense | 0.9 | 150 | Storm Runner | 9.94 |
+| Conflicting Preferences | R&B | Sad | 0.9 | 140 | Broken Promises | 7.36 |
+
+### Profile Comparisons
+
+**High-Energy Pop vs. Chill Lofi:** The pop profile recommended happier and more energetic songs, while the lofi profile recommended slower and more relaxing music.
+
+**High-Energy Pop vs. Intense Rock:** Both profiles preferred energetic music, but their different genres and moods caused different songs to rank first. Gym Hero appeared in both recommendation lists because of its high energy.
+
+**High-Energy Pop vs. Conflicting Preferences:** The pop profile produced a strong overall match, while the conflicting profile prioritized R&B and sad music despite differences in energy and tempo.
+
+**Chill Lofi vs. Intense Rock:** These profiles produced very different recommendations because their preferred energy levels, tempos, genres, and moods were different.
+
+**Chill Lofi vs. Conflicting Preferences:** Both profiles included slower songs among their recommendations, but for different reasons. Chill Lofi specifically requested lower energy, while the conflicting profile received a slower song because of its matching genre and mood.
+
+**Intense Rock vs. Conflicting Preferences:** Both profiles requested high energy and fast tempos. However, their genre and mood preferences caused different songs to rank first.
+
+### Weight-Shift Experiment
+
+I reduced the genre weight from 3.0 to 1.5 and increased the energy weight from 2.0 to 4.0. The maximum possible score temporarily increased from 10.0 to 10.5.
+
+The highest-ranked song remained unchanged for all four profiles. However, several lower-ranked recommendations changed.
+
+For the Chill Lofi profile, Spacewalk Thoughts moved from fourth to third place. For the conflicting preferences profile, Golden Hour dropped out of the top five and Storm Runner entered the recommendations.
+
+This experiment demonstrated that feature weights directly influence recommendation rankings. Increasing the importance of energy allowed songs from other genres to become more competitive. However, the results were not necessarily more accurate because musical preferences are subjective.
+
+After completing the experiment, I restored the original weights and verified that both starter tests passed.
+
+---
+
+## 8. Future Work
+
+Future improvements could include:
+
+- Expanding the dataset with more songs and artists.
+- Supporting multiple favorite genres and moods.
+- Allowing users to customize feature weights.
+- Incorporating valence, danceability, and acousticness into the command-line scoring algorithm.
+- Learning from listening history, likes, and skips.
+- Improving recommendation diversity to reduce filter bubbles.
+- Collecting real user feedback to evaluate recommendation accuracy.
+
+---
+
+## 9. Personal Reflection
+
+Through this project, I learned how recommendation systems turn user preferences and song characteristics into personalized suggestions. I found it interesting that changing only two numerical weights could affect which songs appeared in the top five recommendations.
+
+I also learned that recommendation systems are not automatically accurate just because they use mathematical formulas. Their results depend on the available data, selected features, and the importance assigned to each preference. This project helped me understand how music streaming platforms personalize recommendations and why their suggestions may not always match what a listener wants.
