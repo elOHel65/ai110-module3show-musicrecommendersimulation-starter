@@ -9,6 +9,9 @@
 ## 2. Intended Use
 
 VibeFinder is a content-based music recommendation system designed to recommend songs based on a user's musical preferences. It considers the user's preferred genre, mood, energy, and tempo. This system is intended for classroom exploration and demonstrates how recommendation algorithms use data to make personalized suggestions.
+### Non-Intended Use
+
+This system is not intended for commercial music streaming platforms or production environments. It uses a small fictional dataset and manually defined scoring rules rather than real listening history or a trained machine learning model. Its recommendations should not be treated as guaranteed predictions of what a user will enjoy.
 
 ---
 
@@ -108,8 +111,13 @@ Future improvements could include:
 
 ---
 
+
 ## 9. Personal Reflection
 
-Through this project, I learned how recommendation systems turn user preferences and song characteristics into personalized suggestions. I found it interesting that changing only two numerical weights could affect which songs appeared in the top five recommendations.
+My biggest learning moment during this project was understanding how a recommendation system can turn musical preferences into numerical scores. Before this project, I did not realize how much the importance of individual features could influence the final recommendations.
 
-I also learned that recommendation systems are not automatically accurate just because they use mathematical formulas. Their results depend on the available data, selected features, and the importance assigned to each preference. This project helped me understand how music streaming platforms personalize recommendations and why their suggestions may not always match what a listener wants.
+Using AI helped me understand recommendation systems, expand my dataset, implement Python functions, and troubleshoot errors. However, I still needed to double-check the generated code by running tests and examining the actual output. For example, I encountered an import error and indentation errors that needed to be corrected before the program could run successfully.
+
+What surprised me most was that a simple weighted scoring algorithm could produce recommendations that felt personalized without training a machine learning model. During my weight-shift experiment, I discovered that increasing the importance of energy changed the rankings and allowed songs from different genres to become more competitive.
+
+If I continued developing this project, I would expand the music catalog, create a more interactive user interface, and incorporate listening history, likes, and skips. I would also explore combining content-based filtering with collaborative filtering to create a more personalized recommendation system.

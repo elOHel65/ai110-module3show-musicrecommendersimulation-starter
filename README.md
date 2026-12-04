@@ -1,26 +1,20 @@
-# 🎵 Music Recommender Simulation
+# Music Recommender Simulation — VibeFinder 1.0
 
 ## Project Summary
 
-In this project you will build and explain a small music recommender system.
+VibeFinder is a Python-based music recommendation system that uses content-based filtering to recommend songs based on a user's musical preferences.
 
-Your goal is to:
+The system loads a catalog of 20 songs, calculates weighted similarity scores, ranks songs, and explains why each song was recommended.
 
-- Represent songs and a user "taste profile" as data
-- Design a scoring rule that turns that data into recommendations
-- Evaluate what your system gets right and wrong
-- Reflect on how this mirrors real world AI recommenders
-
-Replace this paragraph with your own summary of what your version does.
+This project demonstrates how recommendation systems use data and mathematical rules to generate personalized suggestions.
 
 ---
 
-
 ## How The System Works
 
-Real-world music streaming platforms like Spotify use collaborative filtering and content-based filtering to recommend music. Collaborative filtering uses the listening behavior of other users, while content-based filtering uses song characteristics to find similar music.
+Real-world recommendation systems use collaborative filtering and content-based filtering. Collaborative filtering uses patterns in user behavior, while content-based filtering uses song characteristics.
 
-My music recommender will use content-based filtering to recommend songs based on a user's preferred genre, mood, energy, and tempo.
+My recommender focuses on content-based filtering.
 
 ### Song Features
 
@@ -31,60 +25,71 @@ My music recommender will use content-based filtering to recommend songs based o
 - Mood
 - Energy
 - Tempo (BPM)
+- Valence
+- Danceability
+- Acousticness
 
-### UserProfile Features
+### User Preferences
 
 - Preferred genre
 - Preferred mood
 - Preferred energy
 - Preferred tempo
 
+The object-oriented UserProfile also supports acoustic preferences instead of tempo.
+
 ### Scoring Rule (Algorithm Recipe)
 
-- Award 3 points if the song matches the user's preferred genre.
-- Award 3 points if the song matches the user's preferred mood.
-- Award up to 2 points based on energy similarity.
-- Award up to 2 points based on tempo similarity.
+| Feature | Maximum Points |
+|---|---:|
+| Genre match | 3 |
+| Mood match | 3 |
+| Energy similarity | 2 |
+| Tempo similarity | 2 |
+| Total | 10 |
 
-Energy similarity is calculated as:
+Energy similarity:
 
 `2 * max(0, 1 - abs(song_energy - target_energy))`
 
-Tempo similarity is calculated as:
+Tempo similarity:
 
 `2 * max(0, 1 - abs(song_tempo - target_tempo) / 100)`
 
-The maximum possible score is 10 points when all four preferences are provided. Songs that are closer to the user's preferences receive higher scores.
+Songs receive higher scores when their characteristics are closer to the user's preferences.
 
-The object-oriented recommender uses acoustic similarity instead of tempo to support the starter UserProfile class.
+### Ranking Rule
 
+The system scores every song, sorts the songs from highest to lowest score, and returns the top five recommendations with explanations.
 
+### Data Flow
 
-The recommender will sort songs from highest to lowest score and return the songs that best match the user's preferences.
+User Preferences -> Load CSV -> Score Songs -> Rank Songs -> Top 5 Recommendations
+
+### Potential Biases
+
+Genre and mood account for 60% of the original scoring algorithm. This may cause the system to overlook songs that match a user's energy and tempo preferences but belong to different genres.
 
 ---
 
 ## Getting Started
-### Potential Biases
-
-My recommendation system may prioritize songs that match a user's preferred genre and mood while overlooking songs from other genres that have similar musical characteristics. The small dataset also limits the diversity of recommendations. Additionally, the system does not learn from listening history, likes, or skips, which means it cannot automatically adapt as a user's musical preferences change.
 
 ### Setup
 
-1. Create a virtual environment (optional but recommended):
+Create a virtual environment:
 
-   ```bash
-   python -m venv .venv
-   source .venv/bin/activate      # Mac or Linux
-   .venv\Scripts\activate         # Windows
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
 
-2. Install dependencies
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-3. Run the app:
+Run the application:
 
 ```bash
 python -m src.main
@@ -92,56 +97,46 @@ python -m src.main
 
 ### Running Tests
 
-Run the starter tests with:
-
 ```bash
-pytest
+python -m pytest -v
 ```
 
-You can add more tests in `tests/test_recommender.py`.
+Both starter tests passed during development.
 
 ---
 
 ## Sample Recommendation Output
 
-The recommender was tested with the following user preferences:
+The High-Energy Pop profile uses pop, happy, 0.8 energy, and 120 BPM as its preferences.
 
-- Genre: pop
-- Mood: happy
-- Energy: 0.8
-- Tempo: 120 BPM
-
-Terminal output:
-
-```
-Loaded songs: 20
-
-Top recommendations:
-
-Sunrise City - Score: 9.92
+```text
+Sunrise City - Score: 9.92/10
 Because: Matches your preferred genre, Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
 
-Rooftop Lights - Score: 6.84
+Rooftop Lights - Score: 6.84/10
 Because: Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
 
-Gym Hero - Score: 6.50
+Gym Hero - Score: 6.50/10
 Because: Matches your preferred genre, Matches your preferred energy, Matches your preferred tempo
 
-Luna Bailando - Score: 3.74
+Luna Bailando - Score: 3.74/10
 Because: Matches your preferred energy, Matches your preferred tempo
 
-Night Drive Loop - Score: 3.70
+Night Drive Loop - Score: 3.70/10
 Because: Matches your preferred energy, Matches your preferred tempo
 ```
 
-Sunrise City received the highest score because it closely matched
-all four user preferences. The results demonstrate that the system
-successfully scores, ranks, and explains its recommendations.
+Sunrise City ranked first because it closely matched all four user preferences.
 
 ---
 
 ## Experiments You Tried
 
+### Experiment 1: Baseline User Profiles
+
+I tested four profiles: High-Energy Pop, Chill Lofi, Intense Rock, and Conflicting Preferences.
+
+```text
 Loaded songs: 20
 
 ============================================================
@@ -243,41 +238,147 @@ Because: Matches your preferred energy, Matches your preferred tempo
 5. Underground Pulse
 Score: 3.78/10
 Because: Matches your preferred energy, Matches your preferred tempo
+```
 
 ### Experiment 2: Weight Shift
 
-For this experiment, I reduced the genre weight from 3.0 to 1.5 and increased the energy weight from 2.0 to 4.0. The mood and tempo weights remained unchanged. This increased the maximum possible score from 10.0 to 10.5.
+I reduced the genre weight from 3.0 to 1.5 and increased the energy weight from 2.0 to 4.0. The mood and tempo weights remained unchanged.
 
-The experiment showed that changing feature weights can influence the ranking of songs. For the Chill Lofi profile, Spacewalk Thoughts moved from fourth to third place. For the conflicting preferences profile, Golden Hour dropped out of the top five, while Storm Runner entered the recommendations.
+The maximum possible score temporarily increased from 10.0 to 10.5.
 
-Although the highest-ranked songs remained unchanged, increasing the energy weight allowed songs from different genres to become more competitive. The experimental results were different, but not necessarily more accurate, because musical preferences are subjective.
+```text
+Loaded songs: 20
 
+============================================================
+User Profile: High-Energy Pop
+Preferences: {'genre': 'pop', 'mood': 'happy', 'energy': 0.8, 'tempo_bpm': 120}
+============================================================
+
+1. Sunrise City
+Score: 10.38/10.5
+Because: Matches your preferred genre, Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+2. Rooftop Lights
+Score: 8.76/10.5
+Because: Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+3. Gym Hero
+Score: 6.74/10.5
+Because: Matches your preferred genre, Matches your preferred energy, Matches your preferred tempo
+
+4. Night Drive Loop
+Score: 5.60/10.5
+Because: Matches your preferred energy, Matches your preferred tempo
+
+5. Luna Bailando
+Score: 5.58/10.5
+Because: Matches your preferred energy, Matches your preferred tempo
+
+============================================================
+User Profile: Chill Lofi
+Preferences: {'genre': 'lofi', 'mood': 'chill', 'energy': 0.4, 'tempo_bpm': 80}
+============================================================
+
+1. Midnight Coding
+Score: 10.38/10.5
+Because: Matches your preferred genre, Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+2. Library Rain
+Score: 10.14/10.5
+Because: Matches your preferred genre, Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+3. Spacewalk Thoughts
+Score: 8.12/10.5
+Because: Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+4. Focus Flow
+Score: 7.50/10.5
+Because: Matches your preferred genre, Matches your preferred energy, Matches your preferred tempo
+
+5. Coffee Shop Stories
+Score: 5.68/10.5
+Because: Matches your preferred energy, Matches your preferred tempo
+
+============================================================
+User Profile: Intense Rock
+Preferences: {'genre': 'rock', 'mood': 'intense', 'energy': 0.9, 'tempo_bpm': 150}
+============================================================
+
+1. Storm Runner
+Score: 10.42/10.5
+Because: Matches your preferred genre, Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+2. Underground Pulse
+Score: 8.66/10.5
+Because: Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+3. Gym Hero
+Score: 8.52/10.5
+Because: Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+4. Electric Horizon
+Score: 5.52/10.5
+Because: Matches your preferred energy, Matches your preferred tempo
+
+5. Luna Bailando
+Score: 5.42/10.5
+Because: Matches your preferred energy
+
+============================================================
+User Profile: Conflicting Preferences
+Preferences: {'genre': 'rnb', 'mood': 'sad', 'energy': 0.9, 'tempo_bpm': 140}
+============================================================
+
+1. Broken Promises
+Score: 6.66/10.5
+Because: Matches your preferred genre, Matches your preferred mood
+
+2. Electric Horizon
+Score: 5.72/10.5
+Because: Matches your preferred energy, Matches your preferred tempo
+
+3. Storm Runner
+Score: 5.72/10.5
+Because: Matches your preferred energy, Matches your preferred tempo
+
+4. Gym Hero
+Score: 5.72/10.5
+Because: Matches your preferred energy, Matches your preferred tempo
+
+5. Underground Pulse
+Score: 5.66/10.5
+Because: Matches your preferred energy, Matches your preferred tempo
+```
+
+### Experiment Findings
+
+The top-ranked song remained unchanged for all four profiles, but several lower-ranked recommendations changed.
+
+For Chill Lofi, Spacewalk Thoughts moved from fourth to third place. For Conflicting Preferences, Golden Hour dropped out of the top five and Storm Runner entered the recommendations.
+
+Increasing the energy weight made songs from different genres more competitive. However, the results were not necessarily more accurate because musical preferences are subjective.
+
+After the experiment, I restored the original scoring weights and verified that both starter tests passed.
+
+---
 
 ## Limitations and Risks
 
-Summarize some limitations of your recommender.
-
-Examples:
-
-- It only works on a tiny catalog
-- It does not understand lyrics or language
-- It might over favor one genre or mood
-
-You will go deeper on this in your model card.
+- The dataset contains only 20 fictional songs.
+- The system does not analyze actual audio or lyrics.
+- Genre and mood may receive too much importance.
+- The recommender does not learn from listening history.
+- Some musical genres are underrepresented.
+- The system may create filter bubbles by favoring similar songs.
 
 ---
 
 ## Reflection
 
-Read and complete `model_card.md`:
+This project helped me understand how recommendation systems use song characteristics and user preferences to generate personalized results. I learned how weighted scoring and ranking algorithms can produce recommendations without training a machine learning model.
 
-[**Model Card**](model_card.md)
+Using AI helped me generate data, implement functions, troubleshoot Python errors, and evaluate the scoring logic. Running tests and examining the terminal output helped me verify the generated code.
 
-Write 1 to 2 paragraphs here about what you learned:
+The weight-shift experiment demonstrated that changing the importance of individual features can influence recommendations. In the future, I would expand the dataset, support more user preferences, and explore collaborative filtering.
 
-- about how recommenders turn data into predictions
-- about where bias or unfairness could show up in systems like this
-
-
-
-
+For additional evaluation details, limitations, and personal reflection, see the [Model Card](model_card.md).
